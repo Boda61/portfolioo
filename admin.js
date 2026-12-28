@@ -641,7 +641,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // ========================================
     const defaultSettings = {
         hero: {
-            badge: "Available for new opportunities",
             firstName: "Apdallah",
             lastName: "Mohamed",
             typingJobs: "Frontend Developer, UI Designer, Web Developer, Freelancer",
@@ -707,7 +706,6 @@ document.addEventListener("DOMContentLoaded", () => {
     function populateSettingsForms(settings) {
         // Hero
         const h = settings.hero || defaultSettings.hero;
-        document.getElementById("hero-badge").value = h.badge || "";
         document.getElementById("hero-first-name").value = h.firstName || "";
         document.getElementById("hero-last-name").value = h.lastName || "";
         document.getElementById("hero-typing-jobs").value = h.typingJobs || "";
@@ -891,7 +889,6 @@ document.addEventListener("DOMContentLoaded", () => {
             e.preventDefault();
             const btn = document.getElementById("save-hero-btn");
             const heroData = {
-                badge: document.getElementById("hero-badge").value.trim(),
                 firstName: document.getElementById("hero-first-name").value.trim(),
                 lastName: document.getElementById("hero-last-name").value.trim(),
                 typingJobs: document.getElementById("hero-typing-jobs").value.trim(),

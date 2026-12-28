@@ -1295,8 +1295,6 @@ document.addEventListener("DOMContentLoaded", () => {
             // 1. HERO UPDATE
             if (settings.hero) {
                 const h = settings.hero;
-                const badge = document.querySelector(".hero-content .badge");
-                if (badge && h.badge) badge.textContent = h.badge;
 
                 const heroTitle = document.querySelector(".hero-title");
                 if (heroTitle && (h.firstName || h.lastName)) {
