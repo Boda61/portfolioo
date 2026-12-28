@@ -693,35 +693,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let stageWidth = stage.offsetWidth;
         let anchorX = stageWidth / 2;
-        let anchorY = window.innerWidth <= 992 ? 15 : 40;
+        let anchorY = window.innerWidth <= 992 ? 14 : 40;
 
         function getRestLength() {
-            const vh = window.innerHeight;
             const vw = window.innerWidth;
-            if (vw <= 480) {
-                // Generous long suspended lanyard matching the reference screenshot
-                return Math.max(135, Math.min(vh * 0.22, 175));
-            }
+            const vh = window.innerHeight;
+            const currentStageHeight = stage.offsetHeight || 0;
+            const currentCardHeight = card.offsetHeight || (vw <= 480 ? 310 : (vw <= 992 ? 340 : 380));
+            const currentAnchorY = anchor ? (anchor.offsetTop + anchor.offsetHeight / 2) : (vw <= 992 ? 14 : 40);
+
             if (vw <= 992) {
-                return Math.max(150, Math.min(vh * 0.24, 195));
+                const maxFit = currentStageHeight > 0
+                    ? Math.max(70, currentStageHeight - currentAnchorY - currentCardHeight - 10)
+                    : (vw <= 480 ? 96 : 106);
+                const preferred = vw <= 480
+                    ? Math.max(85, Math.min(vh * 0.14, 108))
+                    : Math.max(95, Math.min(vh * 0.15, 118));
+                return Math.min(preferred, maxFit);
             }
             return 175;
         }
 
         let restLength = getRestLength();
-        let cardHalfWidth = card.offsetWidth / 2 || (window.innerWidth <= 480 ? 105 : (window.innerWidth <= 992 ? 115 : 130));
+        let cardHalfWidth = card.offsetWidth / 2 || (window.innerWidth <= 480 ? 110 : (window.innerWidth <= 992 ? 120 : 130));
 
         function updateAnchor() {
             stageWidth = stage.offsetWidth;
-            cardHalfWidth = card.offsetWidth / 2 || (window.innerWidth <= 480 ? 105 : (window.innerWidth <= 992 ? 115 : 130));
-            restLength = getRestLength();
+            cardHalfWidth = card.offsetWidth / 2 || (window.innerWidth <= 480 ? 110 : (window.innerWidth <= 992 ? 120 : 130));
             if (anchor) {
                 anchorX = anchor.offsetLeft + anchor.offsetWidth / 2;
                 anchorY = anchor.offsetTop + anchor.offsetHeight / 2;
             } else {
                 anchorX = stageWidth / 2;
-                anchorY = window.innerWidth <= 992 ? 15 : 40;
+                anchorY = window.innerWidth <= 992 ? 14 : 40;
             }
+            restLength = getRestLength();
         }
 
         updateAnchor();
