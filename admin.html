@@ -1,519 +1,878 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portfolio Dashboard | CMS</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="admin.css">
-</head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
 
-<body class="admin-body">
+  <body class="admin-body">
     <!-- Toast Notifications -->
     <div id="toast-container" class="toast-container"></div>
 
     <!-- ============================================== -->
     <!-- AUTH SCREEN                                    -->
     <!-- ============================================== -->
-    <main id="auth-section" class="auth-wrapper">
-        <div class="auth-card">
-            <div class="auth-header">
-                <div class="brand-title">Apdallah<span class="brand-dot">.</span> <span class="badge-role">CMS</span></div>
-                <h1 class="auth-heading">Sign In to Dashboard</h1>
-                <p class="auth-subtext">Manage portfolio content, projects, and site settings.</p>
-            </div>
-
-            <form id="login-form" class="auth-form">
-                <div class="form-group">
-                    <label for="auth-email">Email Address</label>
-                    <input type="email" id="auth-email" required placeholder="admin@example.com" autocomplete="email">
-                </div>
-                <div class="form-group">
-                    <label for="auth-password">Password</label>
-                    <input type="password" id="auth-password" required placeholder="••••••••" autocomplete="current-password">
-                </div>
-                <div class="auth-actions">
-                    <button type="submit" id="login-btn" class="btn btn-primary w-100">Sign In</button>
-                    <button type="button" id="signup-toggle-btn" class="btn btn-secondary w-100 mt-2">Create Admin Account</button>
-                </div>
-                <p id="auth-hint" class="auth-hint">First time? Click "Create Admin Account" to register your email.</p>
-            </form>
-
-            <div class="auth-footer">
-                <a href="index.html" class="link-secondary">← Back to Portfolio</a>
-            </div>
+    <main id="auth-section" class="auth-wrapper" aria-label="Admin sign in">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="brand-title">
+            Apdallah<span class="brand-dot">.</span>
+            <span class="badge-role">CMS</span>
+          </div>
+          <h1 class="auth-heading">Sign In to Dashboard</h1>
+          <p class="auth-subtext">
+            Manage portfolio content, projects, and site settings.
+          </p>
         </div>
+
+        <form id="login-form" class="auth-form">
+          <div class="form-group">
+            <label for="auth-email">Email Address</label>
+            <input
+              type="email"
+              id="auth-email"
+              required
+              placeholder="admin@example.com"
+              autocomplete="email"
+            />
+          </div>
+          <div class="form-group">
+            <label for="auth-password">Password</label>
+            <input
+              type="password"
+              id="auth-password"
+              required
+              placeholder="••••••••"
+              autocomplete="current-password"
+            />
+          </div>
+          <div class="auth-actions">
+            <button type="submit" id="login-btn" class="btn btn-primary w-100">
+              Sign In
+            </button>
+            <button
+              type="button"
+              id="signup-toggle-btn"
+              class="btn btn-secondary w-100 mt-2"
+            >
+              Create Admin Account
+            </button>
+          </div>
+          <p id="auth-hint" class="auth-hint">
+            First time? Click "Create Admin Account" to register your email.
+          </p>
+        </form>
+
+        <div class="auth-footer">
+          <a href="index.html" class="link-secondary">← Back to Portfolio</a>
+        </div>
+      </div>
     </main>
 
     <!-- ============================================== -->
     <!-- DASHBOARD LAYOUT (Sidebar + Main Content)       -->
     <!-- ============================================== -->
-    <div id="dashboard-section" class="app-layout" style="display: none;">
-        
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <div class="brand">
-                    <span class="brand-name">Apdallah<span class="brand-dot">.</span></span>
-                    <span class="brand-tag">CMS</span>
-                </div>
+    <div id="dashboard-section" class="app-layout" style="display: none">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="brand">
+            <span class="brand-name"
+              >Apdallah<span class="brand-dot">.</span></span
+            >
+            <span class="brand-tag">CMS</span>
+          </div>
+        </div>
+
+        <!-- Profile Info -->
+        <div class="user-profile-badge">
+          <div class="user-avatar" id="user-avatar-initial">A</div>
+          <div class="user-meta">
+            <span class="user-email" id="user-email-display">admin</span>
+            <span class="user-status"
+              ><span class="status-dot"></span> Online</span
+            >
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="sidebar-nav">
+          <div class="nav-section-title">PORTFOLIO CMS</div>
+          <button class="nav-item active" data-tab="projects">
+            <svg
+              class="nav-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"
+              />
+            </svg>
+            <span>Projects</span>
+          </button>
+          <button class="nav-item" data-tab="hero">
+            <svg
+              class="nav-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+              />
+            </svg>
+            <span>Hero & Intro</span>
+          </button>
+          <button class="nav-item" data-tab="about">
+            <svg
+              class="nav-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span>About & Stats</span>
+          </button>
+          <button class="nav-item" data-tab="skills">
+            <svg
+              class="nav-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span>Technical Skills</span>
+          </button>
+          <button class="nav-item" data-tab="contact">
+            <svg
+              class="nav-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+            <span>Contact & Socials</span>
+          </button>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+          <a href="index.html" target="_blank" class="sidebar-action-btn">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="action-icon"
+            >
+              <path
+                d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+              />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+            <span>Live Website</span>
+          </a>
+          <button id="logout-btn" class="sidebar-action-btn logout-btn">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="action-icon"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT AREA -->
+      <main class="main-content" aria-label="Portfolio dashboard">
+        <!-- TOP BAR -->
+        <header class="topbar">
+          <div class="page-header-info">
+            <h1 class="current-tab-title" id="current-tab-title">
+              Projects Management
+            </h1>
+            <p class="current-tab-desc" id="current-tab-desc">
+              Add, edit, reorder or delete portfolio projects.
+            </p>
+          </div>
+          <div class="topbar-actions" id="topbar-actions-projects">
+            <button id="seed-projects-btn" class="btn btn-secondary">
+              Load Initial Projects
+            </button>
+            <button id="open-add-modal-btn" class="btn btn-primary">
+              + Add Project
+            </button>
+          </div>
+        </header>
+
+        <div class="content-scroll-wrapper">
+          <!-- ============================================== -->
+          <!-- TAB 1: PROJECTS                                -->
+          <!-- ============================================== -->
+          <section id="pane-projects" class="tab-pane active">
+            <!-- Stats Strip -->
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span class="stat-label">Total Projects</span>
+                <span class="stat-value" id="stat-total-projects">0</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Unique Categories</span>
+                <span class="stat-value" id="stat-total-categories">0</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Live Deployments</span>
+                <span class="stat-value" id="stat-total-links">0</span>
+              </div>
             </div>
 
-            <!-- Profile Info -->
-            <div class="user-profile-badge">
-                <div class="user-avatar" id="user-avatar-initial">A</div>
-                <div class="user-meta">
-                    <span class="user-email" id="user-email-display">admin</span>
-                    <span class="user-status"><span class="status-dot"></span> Online</span>
+            <!-- Projects Grid -->
+            <div class="projects-section">
+              <div id="loading-spinner" class="content-loader">
+                <div class="spinner"></div>
+                <span>Fetching data from Supabase...</span>
+              </div>
+
+              <div
+                id="projects-admin-grid"
+                class="projects-grid"
+                style="display: none"
+              ></div>
+
+              <div
+                id="empty-state"
+                class="empty-state-card"
+                style="display: none"
+              >
+                <div class="empty-title">No projects in database</div>
+                <p class="empty-subtext">
+                  Start by adding your first project or loading the initial set.
+                </p>
+                <div class="empty-actions">
+                  <button id="empty-seed-btn" class="btn btn-secondary">
+                    Load Initial Projects
+                  </button>
+                  <button id="empty-add-btn" class="btn btn-primary">
+                    + Add New Project
+                  </button>
                 </div>
+              </div>
             </div>
+          </section>
 
-            <!-- Navigation Tabs -->
-            <nav class="sidebar-nav">
-                <div class="nav-section-title">PORTFOLIO CMS</div>
-                <button class="nav-item active" data-tab="projects">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>
-                    </svg>
-                    <span>Projects</span>
-                </button>
-                <button class="nav-item" data-tab="hero">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                    </svg>
-                    <span>Hero & Intro</span>
-                </button>
-                <button class="nav-item" data-tab="about">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"/>
-                        <line x1="12" y1="16" x2="12" y2="12"/>
-                        <line x1="12" y1="8" x2="12.01" y2="8"/>
-                    </svg>
-                    <span>About & Stats</span>
-                </button>
-                <button class="nav-item" data-tab="skills">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="16 18 22 12 16 6"/>
-                        <polyline points="8 6 2 12 8 18"/>
-                    </svg>
-                    <span>Technical Skills</span>
-                </button>
-                <button class="nav-item" data-tab="contact">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                    </svg>
-                    <span>Contact & Socials</span>
-                </button>
-            </nav>
-
-            <!-- Sidebar Footer -->
-            <div class="sidebar-footer">
-                <a href="index.html" target="_blank" class="sidebar-action-btn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="action-icon">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                        <polyline points="15 3 21 3 21 9"/>
-                        <line x1="10" y1="14" x2="21" y2="3"/>
-                    </svg>
-                    <span>Live Website</span>
-                </a>
-                <button id="logout-btn" class="sidebar-action-btn logout-btn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="action-icon">
-                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                        <polyline points="16 17 21 12 16 7"/>
-                        <line x1="21" y1="12" x2="9" y2="12"/>
-                    </svg>
-                    <span>Sign Out</span>
-                </button>
-            </div>
-        </aside>
-
-        <!-- MAIN CONTENT AREA -->
-        <main class="main-content">
-            
-            <!-- TOP BAR -->
-            <header class="topbar">
-                <div class="page-header-info">
-                    <h1 class="current-tab-title" id="current-tab-title">Projects Management</h1>
-                    <p class="current-tab-desc" id="current-tab-desc">Add, edit, reorder or delete portfolio projects.</p>
+          <!-- ============================================== -->
+          <!-- TAB 2: HERO & INTRO                            -->
+          <!-- ============================================== -->
+          <section id="pane-hero" class="tab-pane" style="display: none">
+            <div class="card-panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Hero Section Settings</h2>
+                <p class="panel-subtitle">
+                  Customize the introductory greeting, titles, and visual
+                  presence.
+                </p>
+              </div>
+              <form id="hero-settings-form" class="settings-form">
+                <div class="form-group">
+                  <label for="hero-badge">Availability Badge</label>
+                  <input
+                    type="text"
+                    id="hero-badge"
+                    placeholder="Available for new opportunities"
+                  />
+                  <span class="input-hint"
+                    >The status tag shown at the top of the hero section.</span
+                  >
                 </div>
-                <div class="topbar-actions" id="topbar-actions-projects">
-                    <button id="seed-projects-btn" class="btn btn-secondary">Load Initial Projects</button>
-                    <button id="open-add-modal-btn" class="btn btn-primary">+ Add Project</button>
+
+                <div class="form-row">
+                  <div class="form-group flex-1">
+                    <label for="hero-first-name">First Name</label>
+                    <input
+                      type="text"
+                      id="hero-first-name"
+                      placeholder="Apdallah"
+                    />
+                  </div>
+                  <div class="form-group flex-1">
+                    <label for="hero-last-name">Last Name</label>
+                    <input
+                      type="text"
+                      id="hero-last-name"
+                      placeholder="Mohamed"
+                    />
+                  </div>
                 </div>
-            </header>
 
-            <div class="content-scroll-wrapper">
+                <div class="form-group">
+                  <label for="hero-typing-jobs"
+                    >Rotating Job Titles (Typing Effect)</label
+                  >
+                  <input
+                    type="text"
+                    id="hero-typing-jobs"
+                    placeholder="Frontend Developer, UI Designer, Web Developer, Freelancer"
+                  />
+                  <span class="input-hint"
+                    >Comma-separated list of titles that cycle through the
+                    typing animation.</span
+                  >
+                </div>
 
-                <!-- ============================================== -->
-                <!-- TAB 1: PROJECTS                                -->
-                <!-- ============================================== -->
-                <section id="pane-projects" class="tab-pane active">
-                    <!-- Stats Strip -->
-                    <div class="stats-grid">
-                        <div class="stat-card">
-                            <span class="stat-label">Total Projects</span>
-                            <span class="stat-value" id="stat-total-projects">0</span>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-label">Unique Categories</span>
-                            <span class="stat-value" id="stat-total-categories">0</span>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-label">Live Deployments</span>
-                            <span class="stat-value" id="stat-total-links">0</span>
-                        </div>
+                <div class="form-group">
+                  <label for="hero-profile-image">Profile Image / Avatar</label>
+                  <div class="hero-avatar-uploader">
+                    <div class="hero-avatar-preview-wrap">
+                      <img
+                        id="hero-avatar-preview"
+                        src="generation-f0f658ee-6474-489f-b072-ed21158cec54.png"
+                        alt="Profile Preview"
+                        class="hero-avatar-preview-img"
+                      />
+                      <div class="hero-avatar-badge">Preview</div>
                     </div>
-
-                    <!-- Projects Grid -->
-                    <div class="projects-section">
-                        <div id="loading-spinner" class="content-loader">
-                            <div class="spinner"></div>
-                            <span>Fetching data from Supabase...</span>
-                        </div>
-
-                        <div id="projects-admin-grid" class="projects-grid" style="display: none;"></div>
-
-                        <div id="empty-state" class="empty-state-card" style="display: none;">
-                            <div class="empty-title">No projects in database</div>
-                            <p class="empty-subtext">Start by adding your first project or loading the initial set.</p>
-                            <div class="empty-actions">
-                                <button id="empty-seed-btn" class="btn btn-secondary">Load Initial Projects</button>
-                                <button id="empty-add-btn" class="btn btn-primary">+ Add New Project</button>
-                            </div>
-                        </div>
+                    <div class="hero-avatar-controls">
+                      <div class="input-with-button">
+                        <input
+                          type="text"
+                          id="hero-profile-image"
+                          placeholder="Image URL or upload file"
+                        />
+                        <label class="btn btn-secondary file-upload-label">
+                          Upload Image
+                          <input
+                            type="file"
+                            id="hero-image-file"
+                            accept="image/*"
+                            style="display: none"
+                          />
+                        </label>
+                      </div>
+                      <span class="input-hint"
+                        >Choose an image from your computer or paste an image
+                        URL.</span
+                      >
                     </div>
-                </section>
+                  </div>
+                </div>
 
-                <!-- ============================================== -->
-                <!-- TAB 2: HERO & INTRO                            -->
-                <!-- ============================================== -->
-                <section id="pane-hero" class="tab-pane" style="display: none;">
-                    <div class="card-panel">
-                        <div class="panel-header">
-                            <h2 class="panel-title">Hero Section Settings</h2>
-                            <p class="panel-subtitle">Customize the introductory greeting, titles, and visual presence.</p>
-                        </div>
-                        <form id="hero-settings-form" class="settings-form">
-                            <div class="form-group">
-                                <label for="hero-badge">Availability Badge</label>
-                                <input type="text" id="hero-badge" placeholder="Available for new opportunities">
-                                <span class="input-hint">The status tag shown at the top of the hero section.</span>
-                            </div>
+                <!-- 3D Card & Lanyard Typography -->
+                <div class="form-section-divider">
+                  <h3 class="form-section-title">
+                    3D Photo Card & Lanyard Text
+                  </h3>
+                  <p class="form-section-subtitle">
+                    Customize the text printed on the interactive hanging card
+                    and lanyard strap.
+                  </p>
+                </div>
 
-                            <div class="form-row">
-                                <div class="form-group flex-1">
-                                    <label for="hero-first-name">First Name</label>
-                                    <input type="text" id="hero-first-name" placeholder="Apdallah">
-                                </div>
-                                <div class="form-group flex-1">
-                                    <label for="hero-last-name">Last Name</label>
-                                    <input type="text" id="hero-last-name" placeholder="Mohamed">
-                                </div>
-                            </div>
+                <div class="form-row">
+                  <div class="form-group flex-1">
+                    <label for="hero-card-name">Card Name</label>
+                    <input
+                      type="text"
+                      id="hero-card-name"
+                      placeholder="ABDULLAH MOHAMED"
+                    />
+                    <span class="input-hint"
+                      >Prominent bold name on the card.</span
+                    >
+                  </div>
+                  <div class="form-group flex-1">
+                    <label for="hero-card-role">Card Role / Title</label>
+                    <input
+                      type="text"
+                      id="hero-card-role"
+                      placeholder="FRONT-END DEVELOPER"
+                    />
+                    <span class="input-hint"
+                      >Subtitle directly under the name.</span
+                    >
+                  </div>
+                </div>
 
-                            <div class="form-group">
-                                <label for="hero-typing-jobs">Rotating Job Titles (Typing Effect)</label>
-                                <input type="text" id="hero-typing-jobs" placeholder="Frontend Developer, UI Designer, Web Developer, Freelancer">
-                                <span class="input-hint">Comma-separated list of titles that cycle through the typing animation.</span>
-                            </div>
+                <div class="form-row">
+                  <div class="form-group flex-1">
+                    <label for="hero-card-tag-label">Card Top Tag (Left)</label>
+                    <input
+                      type="text"
+                      id="hero-card-tag-label"
+                      placeholder="PORTFOLIO // 2026"
+                    />
+                  </div>
+                  <div class="form-group flex-1">
+                    <label for="hero-card-tag-status"
+                      >Card Tag Status (Right)</label
+                    >
+                    <input
+                      type="text"
+                      id="hero-card-tag-status"
+                      placeholder="AVAILABLE"
+                    />
+                  </div>
+                </div>
 
-                            <div class="form-group">
-                                <label for="hero-profile-image">Profile Image / Avatar</label>
-                                <div class="hero-avatar-uploader">
-                                    <div class="hero-avatar-preview-wrap">
-                                        <img id="hero-avatar-preview" src="generation-f0f658ee-6474-489f-b072-ed21158cec54.png" alt="Profile Preview" class="hero-avatar-preview-img">
-                                        <div class="hero-avatar-badge">Preview</div>
-                                    </div>
-                                    <div class="hero-avatar-controls">
-                                        <div class="input-with-button">
-                                            <input type="text" id="hero-profile-image" placeholder="Image URL or upload file">
-                                            <label class="btn btn-secondary file-upload-label">
-                                                Upload Image
-                                                <input type="file" id="hero-image-file" accept="image/*" style="display: none;">
-                                            </label>
-                                        </div>
-                                        <span class="input-hint">Choose an image from your computer or paste an image URL.</span>
-                                    </div>
-                                </div>
-                            </div>
+                <div class="form-group">
+                  <label for="hero-card-meta">Card Bottom Meta</label>
+                  <input
+                    type="text"
+                    id="hero-card-meta"
+                    placeholder="UI ARCHITECTURE &bull; CREATIVE DEV"
+                  />
+                  <span class="input-hint"
+                    >Bottom metadata row on the card.</span
+                  >
+                </div>
 
-                            <!-- 3D Card & Lanyard Typography -->
-                            <div class="form-section-divider">
-                                <h3 class="form-section-title">3D Photo Card & Lanyard Text</h3>
-                                <p class="form-section-subtitle">Customize the text printed on the interactive hanging card and lanyard strap.</p>
-                            </div>
+                <div class="form-group">
+                  <label for="hero-card-lanyard">Lanyard Strap Text</label>
+                  <input
+                    type="text"
+                    id="hero-card-lanyard"
+                    placeholder="ABDULLAH &bull; DEVELOPER &bull; 3D CARD"
+                  />
+                  <span class="input-hint"
+                    >Printed text repeating along the suspended strap.</span
+                  >
+                </div>
 
-                            <div class="form-row">
-                                <div class="form-group flex-1">
-                                    <label for="hero-card-name">Card Name</label>
-                                    <input type="text" id="hero-card-name" placeholder="ABDULLAH MOHAMED">
-                                    <span class="input-hint">Prominent bold name on the card.</span>
-                                </div>
-                                <div class="form-group flex-1">
-                                    <label for="hero-card-role">Card Role / Title</label>
-                                    <input type="text" id="hero-card-role" placeholder="FRONT-END DEVELOPER">
-                                    <span class="input-hint">Subtitle directly under the name.</span>
-                                </div>
-                            </div>
+                <div class="form-row">
+                  <div class="form-group flex-1">
+                    <label for="hero-cta-primary">Primary Button Text</label>
+                    <input
+                      type="text"
+                      id="hero-cta-primary"
+                      placeholder="View Projects"
+                    />
+                  </div>
+                  <div class="form-group flex-1">
+                    <label for="hero-cta-secondary"
+                      >Secondary Button Text</label
+                    >
+                    <input
+                      type="text"
+                      id="hero-cta-secondary"
+                      placeholder="Let's Talk"
+                    />
+                  </div>
+                </div>
 
-                            <div class="form-row">
-                                <div class="form-group flex-1">
-                                    <label for="hero-card-tag-label">Card Top Tag (Left)</label>
-                                    <input type="text" id="hero-card-tag-label" placeholder="PORTFOLIO // 2026">
-                                </div>
-                                <div class="form-group flex-1">
-                                    <label for="hero-card-tag-status">Card Tag Status (Right)</label>
-                                    <input type="text" id="hero-card-tag-status" placeholder="AVAILABLE">
-                                </div>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="hero-card-meta">Card Bottom Meta</label>
-                                <input type="text" id="hero-card-meta" placeholder="UI ARCHITECTURE &bull; CREATIVE DEV">
-                                <span class="input-hint">Bottom metadata row on the card.</span>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="hero-card-lanyard">Lanyard Strap Text</label>
-                                <input type="text" id="hero-card-lanyard" placeholder="ABDULLAH &bull; DEVELOPER &bull; 3D CARD">
-                                <span class="input-hint">Printed text repeating along the suspended strap.</span>
-                            </div>
-
-                            <div class="form-row">
-                                <div class="form-group flex-1">
-                                    <label for="hero-cta-primary">Primary Button Text</label>
-                                    <input type="text" id="hero-cta-primary" placeholder="View Projects">
-                                </div>
-                                <div class="form-group flex-1">
-                                    <label for="hero-cta-secondary">Secondary Button Text</label>
-                                    <input type="text" id="hero-cta-secondary" placeholder="Let's Talk">
-                                </div>
-                            </div>
-
-                            <div class="panel-actions">
-                                <button type="submit" id="save-hero-btn" class="btn btn-primary">Save Hero Changes</button>
-                            </div>
-                        </form>
-                    </div>
-                </section>
-
-                <!-- ============================================== -->
-                <!-- TAB 3: ABOUT & STATS                           -->
-                <!-- ============================================== -->
-                <section id="pane-about" class="tab-pane" style="display: none;">
-                    <div class="card-panel">
-                        <div class="panel-header">
-                            <h2 class="panel-title">About Me & Statistics</h2>
-                            <p class="panel-subtitle">Edit the biography paragraphs and metric counter statistics.</p>
-                        </div>
-                        <form id="about-settings-form" class="settings-form">
-                            <div class="form-group">
-                                <label for="about-paragraph-1">Biography Paragraph 1</label>
-                                <textarea id="about-paragraph-1" rows="3" placeholder="I am a passionate creative developer who bridges the gap between design and engineering..."></textarea>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="about-paragraph-2">Biography Paragraph 2</label>
-                                <textarea id="about-paragraph-2" rows="3" placeholder="With a background in UI/UX and deep expertise in modern web technologies..."></textarea>
-                            </div>
-
-                            <div class="form-row">
-                                <div class="form-group flex-1">
-                                    <label for="about-stat-years">Years of Experience</label>
-                                    <input type="text" id="about-stat-years" placeholder="2+">
-                                </div>
-                                <div class="form-group flex-1">
-                                    <label for="about-stat-projects">Projects Completed</label>
-                                    <input type="text" id="about-stat-projects" placeholder="50+">
-                                </div>
-                            </div>
-
-                            <div class="panel-actions">
-                                <button type="submit" id="save-about-btn" class="btn btn-primary">Save About Changes</button>
-                            </div>
-                        </form>
-                    </div>
-                </section>
-
-                <!-- ============================================== -->
-                <!-- TAB 4: TECHNICAL SKILLS                        -->
-                <!-- ============================================== -->
-                <section id="pane-skills" class="tab-pane" style="display: none;">
-                    <div class="card-panel">
-                        <div class="panel-header">
-                            <h2 class="panel-title">Technical Arsenal (Skills)</h2>
-                            <p class="panel-subtitle">Specify technologies and tools for each category (comma-separated).</p>
-                        </div>
-                        <form id="skills-settings-form" class="settings-form">
-                            <div class="form-group">
-                                <label for="skills-core">1. Core Development</label>
-                                <input type="text" id="skills-core" placeholder="JavaScript (ES6+), TypeScript, Python, HTML5 / CSS3">
-                                <span class="input-hint">Languages and core development technologies.</span>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="skills-frameworks">2. Frameworks & Tools</label>
-                                <input type="text" id="skills-frameworks" placeholder="React / Next.js, Vue.js, Node.js">
-                                <span class="input-hint">Libraries, frameworks, and backend runtimes.</span>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="skills-design">3. Design & UI</label>
-                                <input type="text" id="skills-design" placeholder="Figma / UI Design, Framer Motion, Tailwind CSS, Responsive Design">
-                                <span class="input-hint">UI/UX design tools and frontend styling utilities.</span>
-                            </div>
-
-                            <div class="panel-actions">
-                                <button type="submit" id="save-skills-btn" class="btn btn-primary">Save Skills Changes</button>
-                            </div>
-                        </form>
-                    </div>
-                </section>
-
-                <!-- ============================================== -->
-                <!-- TAB 5: CONTACT & SOCIALS                       -->
-                <!-- ============================================== -->
-                <section id="pane-contact" class="tab-pane" style="display: none;">
-                    <div class="card-panel">
-                        <div class="panel-header">
-                            <h2 class="panel-title">Contact Information & Social Profiles</h2>
-                            <p class="panel-subtitle">Update your public contact info, location, and social network links.</p>
-                        </div>
-                        <form id="contact-settings-form" class="settings-form">
-                            <div class="form-row">
-                                <div class="form-group flex-1">
-                                    <label for="contact-email">Public Email</label>
-                                    <input type="email" id="contact-email" placeholder="apdallahm053@gmail.com">
-                                </div>
-                                <div class="form-group flex-1">
-                                    <label for="contact-location">Location / City</label>
-                                    <input type="text" id="contact-location" placeholder="Cairo, Egypt">
-                                </div>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="contact-heading">Contact Section Heading</label>
-                                <input type="text" id="contact-heading" placeholder="Let's build the future together.">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="contact-desc">Contact Section Description</label>
-                                <textarea id="contact-desc" rows="2" placeholder="I'm currently open for new opportunities. Whether you have a question, a project idea, or just want to say hi, I'll try my best to get back to you!"></textarea>
-                            </div>
-
-                            <div class="nav-section-title mt-4 mb-2">SOCIAL PROFILES</div>
-
-                            <div class="form-row">
-                                <div class="form-group flex-1">
-                                    <label for="social-github">GitHub Profile URL</label>
-                                    <input type="url" id="social-github" placeholder="https://github.com/">
-                                </div>
-                                <div class="form-group flex-1">
-                                    <label for="social-linkedin">LinkedIn Profile URL</label>
-                                    <input type="url" id="social-linkedin" placeholder="https://www.linkedin.com/in/apdallah-mohamed-785a92384/">
-                                </div>
-                            </div>
-
-                            <div class="form-row">
-                                <div class="form-group flex-1">
-                                    <label for="social-facebook">Facebook Profile URL</label>
-                                    <input type="url" id="social-facebook" placeholder="https://www.facebook.com/abdullah.mohamed.506669?locale=ar_AR">
-                                </div>
-                                <div class="form-group flex-1">
-                                    <label for="social-instagram">Instagram Profile URL</label>
-                                    <input type="url" id="social-instagram" placeholder="https://www.instagram.com/x_boda_xx30/">
-                                </div>
-                            </div>
-
-                            <div class="panel-actions">
-                                <button type="submit" id="save-contact-btn" class="btn btn-primary">Save Contact & Socials</button>
-                            </div>
-                        </form>
-                    </div>
-                </section>
-
+                <div class="panel-actions">
+                  <button
+                    type="submit"
+                    id="save-hero-btn"
+                    class="btn btn-primary"
+                  >
+                    Save Hero Changes
+                  </button>
+                </div>
+              </form>
             </div>
-        </main>
+          </section>
+
+          <!-- ============================================== -->
+          <!-- TAB 3: ABOUT & STATS                           -->
+          <!-- ============================================== -->
+          <section id="pane-about" class="tab-pane" style="display: none">
+            <div class="card-panel">
+              <div class="panel-header">
+                <h2 class="panel-title">About Me & Statistics</h2>
+                <p class="panel-subtitle">
+                  Edit the biography paragraphs and metric counter statistics.
+                </p>
+              </div>
+              <form id="about-settings-form" class="settings-form">
+                <div class="form-group">
+                  <label for="about-paragraph-1">Biography Paragraph 1</label>
+                  <textarea
+                    id="about-paragraph-1"
+                    rows="3"
+                    placeholder="I am a passionate creative developer who bridges the gap between design and engineering..."
+                  ></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="about-paragraph-2">Biography Paragraph 2</label>
+                  <textarea
+                    id="about-paragraph-2"
+                    rows="3"
+                    placeholder="With a background in UI/UX and deep expertise in modern web technologies..."
+                  ></textarea>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group flex-1">
+                    <label for="about-stat-years">Years of Experience</label>
+                    <input type="text" id="about-stat-years" placeholder="2+" />
+                  </div>
+                  <div class="form-group flex-1">
+                    <label for="about-stat-projects">Projects Completed</label>
+                    <input
+                      type="text"
+                      id="about-stat-projects"
+                      placeholder="50+"
+                    />
+                  </div>
+                </div>
+
+                <div class="panel-actions">
+                  <button
+                    type="submit"
+                    id="save-about-btn"
+                    class="btn btn-primary"
+                  >
+                    Save About Changes
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- ============================================== -->
+          <!-- TAB 4: TECHNICAL SKILLS                        -->
+          <!-- ============================================== -->
+          <section id="pane-skills" class="tab-pane" style="display: none">
+            <div class="card-panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Technical Arsenal (Skills)</h2>
+                <p class="panel-subtitle">
+                  Specify technologies and tools for each category
+                  (comma-separated).
+                </p>
+              </div>
+              <form id="skills-settings-form" class="settings-form">
+                <div class="form-group">
+                  <label for="skills-core">1. Core Development</label>
+                  <input
+                    type="text"
+                    id="skills-core"
+                    placeholder="JavaScript (ES6+), TypeScript, Python, HTML5 / CSS3"
+                  />
+                  <span class="input-hint"
+                    >Languages and core development technologies.</span
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label for="skills-frameworks">2. Frameworks & Tools</label>
+                  <input
+                    type="text"
+                    id="skills-frameworks"
+                    placeholder="React / Next.js, Vue.js, Node.js"
+                  />
+                  <span class="input-hint"
+                    >Libraries, frameworks, and backend runtimes.</span
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label for="skills-design">3. Design & UI</label>
+                  <input
+                    type="text"
+                    id="skills-design"
+                    placeholder="Figma / UI Design, Framer Motion, Tailwind CSS, Responsive Design"
+                  />
+                  <span class="input-hint"
+                    >UI/UX design tools and frontend styling utilities.</span
+                  >
+                </div>
+
+                <div class="panel-actions">
+                  <button
+                    type="submit"
+                    id="save-skills-btn"
+                    class="btn btn-primary"
+                  >
+                    Save Skills Changes
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- ============================================== -->
+          <!-- TAB 5: CONTACT & SOCIALS                       -->
+          <!-- ============================================== -->
+          <section id="pane-contact" class="tab-pane" style="display: none">
+            <div class="card-panel">
+              <div class="panel-header">
+                <h2 class="panel-title">
+                  Contact Information & Social Profiles
+                </h2>
+                <p class="panel-subtitle">
+                  Update your public contact info, location, and social network
+                  links.
+                </p>
+              </div>
+              <form id="contact-settings-form" class="settings-form">
+                <div class="form-row">
+                  <div class="form-group flex-1">
+                    <label for="contact-email">Public Email</label>
+                    <input
+                      type="email"
+                      id="contact-email"
+                      placeholder="apdallahm053@gmail.com"
+                    />
+                  </div>
+                  <div class="form-group flex-1">
+                    <label for="contact-location">Location / City</label>
+                    <input
+                      type="text"
+                      id="contact-location"
+                      placeholder="Cairo, Egypt"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-heading">Contact Section Heading</label>
+                  <input
+                    type="text"
+                    id="contact-heading"
+                    placeholder="Let's build the future together."
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-desc">Contact Section Description</label>
+                  <textarea
+                    id="contact-desc"
+                    rows="2"
+                    placeholder="I'm currently open for new opportunities. Whether you have a question, a project idea, or just want to say hi, I'll try my best to get back to you!"
+                  ></textarea>
+                </div>
+
+                <div class="nav-section-title mt-4 mb-2">SOCIAL PROFILES</div>
+
+                <div class="form-row">
+                  <div class="form-group flex-1">
+                    <label for="social-github">GitHub Profile URL</label>
+                    <input
+                      type="url"
+                      id="social-github"
+                      placeholder="https://github.com/"
+                    />
+                  </div>
+                  <div class="form-group flex-1">
+                    <label for="social-linkedin">LinkedIn Profile URL</label>
+                    <input
+                      type="url"
+                      id="social-linkedin"
+                      placeholder="https://www.linkedin.com/in/apdallah-mohamed-785a92384/"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group flex-1">
+                    <label for="social-facebook">Facebook Profile URL</label>
+                    <input
+                      type="url"
+                      id="social-facebook"
+                      placeholder="https://www.facebook.com/abdullah.mohamed.506669?locale=ar_AR"
+                    />
+                  </div>
+                  <div class="form-group flex-1">
+                    <label for="social-instagram">Instagram Profile URL</label>
+                    <input
+                      type="url"
+                      id="social-instagram"
+                      placeholder="https://www.instagram.com/x_boda_xx30/"
+                    />
+                  </div>
+                </div>
+
+                <div class="panel-actions">
+                  <button
+                    type="submit"
+                    id="save-contact-btn"
+                    class="btn btn-primary"
+                  >
+                    Save Contact & Socials
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      </main>
     </div>
 
     <!-- ============================================== -->
     <!-- PROJECT ADD / EDIT MODAL                       -->
     <!-- ============================================== -->
-    <div id="project-modal" class="modal-backdrop" style="display: none;">
-        <div class="modal-container">
-            <div class="modal-header">
-                <h3 id="modal-title" class="modal-title">Add New Project</h3>
-                <button type="button" id="close-modal-btn" class="modal-close">&times;</button>
+    <div id="project-modal" class="modal-backdrop" style="display: none">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h3 id="modal-title" class="modal-title">Add New Project</h3>
+          <button type="button" id="close-modal-btn" class="modal-close">
+            &times;
+          </button>
+        </div>
+
+        <form id="project-form" class="modal-body">
+          <input type="hidden" id="project-id" />
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="project-title">Project Title *</label>
+              <input
+                type="text"
+                id="project-title"
+                required
+                placeholder="e.g. Food Lover"
+              />
+            </div>
+            <div class="form-group flex-1">
+              <label for="project-category">Category *</label>
+              <input
+                type="text"
+                id="project-category"
+                required
+                placeholder="e.g. Restaurant Website"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="project-description">Description *</label>
+            <textarea
+              id="project-description"
+              rows="3"
+              required
+              placeholder="Describe the project..."
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="project-tech">Tech Stack (comma-separated) *</label>
+              <input
+                type="text"
+                id="project-tech"
+                required
+                placeholder="HTML5, CSS3, JavaScript"
+              />
+            </div>
+            <div class="form-group flex-1">
+              <label for="project-live-url">Live Demo URL</label>
+              <input
+                type="url"
+                id="project-live-url"
+                placeholder="https://example.com"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Project Thumbnail Image *</label>
+            <div class="upload-zone" id="upload-zone">
+              <input
+                type="file"
+                id="image-file-input"
+                accept="image/*"
+                style="display: none"
+              />
+              <svg
+                class="upload-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <span class="upload-text"
+                >Click to choose image or drag & drop</span
+              >
+              <span class="upload-sub">Supports PNG, JPG, WebP</span>
             </div>
 
-            <form id="project-form" class="modal-body">
-                <input type="hidden" id="project-id">
+            <div class="or-separator">OR</div>
 
-                <div class="form-row">
-                    <div class="form-group flex-1">
-                        <label for="project-title">Project Title *</label>
-                        <input type="text" id="project-title" required placeholder="e.g. Food Lover">
-                    </div>
-                    <div class="form-group flex-1">
-                        <label for="project-category">Category *</label>
-                        <input type="text" id="project-category" required placeholder="e.g. Restaurant Website">
-                    </div>
-                </div>
+            <input
+              type="text"
+              id="project-image-url"
+              placeholder="Paste image path or URL (e.g. portfolio 1.png)"
+            />
 
-                <div class="form-group">
-                    <label for="project-description">Description *</label>
-                    <textarea id="project-description" rows="3" required placeholder="Describe the project..."></textarea>
-                </div>
+            <div
+              id="image-preview-container"
+              class="image-preview-box"
+              style="display: none"
+            >
+              <span class="preview-tag">Preview</span>
+              <img id="image-preview" src="" alt="Thumbnail preview" />
+            </div>
+          </div>
 
-                <div class="form-row">
-                    <div class="form-group flex-1">
-                        <label for="project-tech">Tech Stack (comma-separated) *</label>
-                        <input type="text" id="project-tech" required placeholder="HTML5, CSS3, JavaScript">
-                    </div>
-                    <div class="form-group flex-1">
-                        <label for="project-live-url">Live Demo URL</label>
-                        <input type="url" id="project-live-url" placeholder="https://example.com">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Project Thumbnail Image *</label>
-                    <div class="upload-zone" id="upload-zone">
-                        <input type="file" id="image-file-input" accept="image/*" style="display: none;">
-                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                            <polyline points="17 8 12 3 7 8"/>
-                            <line x1="12" y1="3" x2="12" y2="15"/>
-                        </svg>
-                        <span class="upload-text">Click to choose image or drag & drop</span>
-                        <span class="upload-sub">Supports PNG, JPG, WebP</span>
-                    </div>
-
-                    <div class="or-separator">OR</div>
-
-                    <input type="text" id="project-image-url" placeholder="Paste image path or URL (e.g. portfolio 1.png)">
-
-                    <div id="image-preview-container" class="image-preview-box" style="display: none;">
-                        <span class="preview-tag">Preview</span>
-                        <img id="image-preview" src="" alt="Thumbnail preview">
-                    </div>
-                </div>
-
-                <div class="modal-footer">
-                    <button type="button" id="cancel-modal-btn" class="btn btn-secondary">Cancel</button>
-                    <button type="submit" id="save-project-btn" class="btn btn-primary">Save Project</button>
-                </div>
-            </form>
-        </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              id="cancel-modal-btn"
+              class="btn btn-secondary"
+            >
+              Cancel
+            </button>
+            <button type="submit" id="save-project-btn" class="btn btn-primary">
+              Save Project
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
 
     <!-- Supabase SDK & Config -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js"></script>
     <script src="admin.js"></script>
-</body>
-
+  </body>
 </html>
