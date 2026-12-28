@@ -1,26 +1,46 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apdallah Mohamed | Portfolio</title>
     <meta
       name="description"
       content="Portfolio of Apdallah Mohamed, a futuristic creative developer and UI designer."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    >
+    <meta name="theme-color" content="#030305">
+    <meta property="og:title" content="Apdallah Mohamed | Portfolio">
+    <meta
+      property="og:description"
+      content="Portfolio of Apdallah Mohamed, a futuristic creative developer and UI designer."
+    >
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Apdallah Mohamed | Portfolio">
+    <meta
+      name="twitter:description"
+      content="Portfolio of Apdallah Mohamed, a futuristic creative developer and UI designer."
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
       rel="stylesheet"
-    />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.css" />
-    <link rel="stylesheet" href="style.css?v=3.1" />
+    >
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.css"
+    >
+    <link rel="stylesheet" href="style.css?v=3.1">
   </head>
 
   <body>
     <!-- Cinematic Welcome Intro Overlay (Superhero Opening) -->
-    <div id="cinematicIntro" class="cinematic-intro" aria-label="Welcome Intro">
+    <section
+      id="cinematicIntro"
+      class="cinematic-intro"
+      aria-label="Welcome Intro"
+    >
       <canvas id="introEnergyCanvas" class="intro-canvas"></canvas>
       <div class="intro-vignette"></div>
       <div class="intro-center-glow"></div>
@@ -30,12 +50,12 @@
           <span class="intro-subtitle">WELCOME TO MY</span>
         </div>
         <div class="intro-title-wrap">
-          <h1 class="intro-title">
+          <div class="intro-title">
             <span class="intro-title-text" data-text="PORTFOLIO"
               >PORTFOLIO</span
             >
             <span class="intro-light-sweep"></span>
-          </h1>
+          </div>
         </div>
         <div class="intro-energy-ring"></div>
       </div>
@@ -58,12 +78,13 @@
           stroke-width="2.5"
           stroke-linecap="round"
           stroke-linejoin="round"
+          aria-hidden="true"
         >
           <polygon points="5 4 15 12 5 20 5 4"></polygon>
           <line x1="19" y1="5" x2="19" y2="19"></line>
         </svg>
       </button>
-    </div>
+    </section>
 
     <!-- Loading Screen (Bypassed when Cinematic Intro plays) -->
     <div id="loader" class="loader-wrapper">
@@ -83,7 +104,7 @@
         <div class="announcement-content">
           <span class="announcement-badge">AVAILABLE</span>
           <span class="announcement-text"
-            >Open for freelance projects & full-time senior engineering
+            >Open for freelance projects &amp; full-time senior engineering
             roles</span
           >
           <a href="#contact" class="announcement-link">Get in touch &rarr;</a>
@@ -91,7 +112,7 @@
       </div>
 
       <!-- Navigation -->
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Main navigation">
         <div class="nav-container">
           <!-- Brand / Logo -->
           <a href="#hero" class="brand-logo">
@@ -105,6 +126,7 @@
                 stroke-width="2.5"
                 stroke-linecap="round"
                 stroke-linejoin="round"
+                aria-hidden="true"
               >
                 <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
                 <polyline points="2 17 12 22 22 17"></polyline>
@@ -170,11 +192,16 @@
               <span class="pill-dot"></span>
               <span class="pill-text">Let's Talk</span>
             </a>
-            <div class="hamburger">
+            <button
+              type="button"
+              class="hamburger"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+            >
               <span></span>
               <span></span>
               <span></span>
-            </div>
+            </button>
           </div>
         </div>
       </nav>
@@ -185,7 +212,7 @@
       <div class="hero-content fade-in-up">
         <div class="badge">Available for new opportunities</div>
         <h1 class="hero-title">
-          Hi, I'm <span class="text-gradient">Apdallah</span><br />Mohamed.
+          Hi, I'm <span class="text-gradient">Apdallah</span><br>Mohamed.
         </h1>
         <h2 class="hero-job">
           I am a <span id="typing-job" class="text-gradient"></span
@@ -195,29 +222,37 @@
           <a
             href="https://github.com/"
             target="_blank"
+            rel="noopener noreferrer"
             class="social-link"
             title="GitHub"
+            aria-label="GitHub"
             >GH</a
           >
           <a
             href="https://www.linkedin.com/in/apdallah-mohamed-785a92384/"
             target="_blank"
+            rel="noopener noreferrer"
             class="social-link"
             title="LinkedIn"
+            aria-label="LinkedIn"
             >IN</a
           >
           <a
             href="https://www.facebook.com/abdullah.mohamed.506669?locale=ar_AR"
             target="_blank"
+            rel="noopener noreferrer"
             class="social-link"
             title="Facebook"
+            aria-label="Facebook"
             >FB</a
           >
           <a
             href="https://www.instagram.com/x_boda_xx30/"
             target="_blank"
+            rel="noopener noreferrer"
             class="social-link"
             title="Instagram"
+            aria-label="Instagram"
             >IS</a
           >
         </div>
@@ -286,10 +321,9 @@
           </svg>
 
           <!-- Physical Hanging Portrait Card -->
-          <div
+          <section
             class="hanging-card"
             id="hangingCard"
-            role="region"
             aria-label="Interactive 3D Portrait Card of Abdullah Mohamed"
           >
             <!-- Dark Metal Connector (Clamp & Ring joining lanyard to card) -->
@@ -315,7 +349,7 @@
                   class="card-portrait"
                   id="profile3d"
                   draggable="false"
-                />
+                >
                 <div class="portrait-edge-gradient" aria-hidden="true"></div>
               </div>
 
@@ -340,7 +374,7 @@
               <!-- Glossy Specular Surface Reflection -->
               <div class="card-gloss-highlight" aria-hidden="true"></div>
             </div>
-          </div>
+          </section>
         </div>
       </div>
     </section>
@@ -381,9 +415,9 @@
                 <span class="dot green"></span>
               </div>
               <div class="term-body">
-                <p>> init profile</p>
+                <p>&gt; init profile</p>
                 <p class="success">Loading modules...</p>
-                <p>> analyze skills</p>
+                <p>&gt; analyze skills</p>
                 <p>[OK] UI/UX Design</p>
                 <p>[OK] Frontend Architecture</p>
                 <p>[OK] Interactive Animations</p>
@@ -404,14 +438,17 @@
           <div class="project-card glass-card fade-up">
             <div class="project-img-wrapper">
               <img
-                src="portfolio 1.png"
+                src="portfolio%201.png"
                 alt="Food Lover"
                 class="project-image"
-              />
+                loading="lazy"
+                decoding="async"
+              >
               <div class="project-links">
                 <a
                   href="https://boda61.github.io/food-lover/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   class="project-link"
                   >Live Demo ↗</a
                 >
@@ -432,20 +469,20 @@
           </div>
 
           <!-- Project 2 -->
-          <div
-            class="project-card glass-card fade-up"
-            style="transition-delay: 0.1s"
-          >
+          <div class="project-card glass-card fade-up delay-1">
             <div class="project-img-wrapper">
               <img
-                src="Portfolio 2.png"
+                src="Portfolio%202.png"
                 alt="Auto Zone"
                 class="project-image"
-              />
+                loading="lazy"
+                decoding="async"
+              >
               <div class="project-links">
                 <a
                   href="https://boda61.github.io/auto-zone/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   class="project-link"
                   >Live Demo ↗</a
                 >
@@ -467,16 +504,20 @@
           </div>
 
           <!-- Project 3 -->
-          <div
-            class="project-card glass-card fade-up"
-            style="transition-delay: 0.2s"
-          >
+          <div class="project-card glass-card fade-up delay-2">
             <div class="project-img-wrapper">
-              <img src="Portfolio 3.png" alt="MobiZone" class="project-image" />
+              <img
+                src="Portfolio%203.png"
+                alt="MobiZone"
+                class="project-image"
+                loading="lazy"
+                decoding="async"
+              >
               <div class="project-links">
                 <a
                   href="https://boda61.github.io/mobi-zone/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   class="project-link"
                   >Live Demo ↗</a
                 >
@@ -500,11 +541,18 @@
           <!-- Project 4 -->
           <div class="project-card glass-card fade-up">
             <div class="project-img-wrapper">
-              <img src="Portfolio 4.png" alt="Jewels" class="project-image" />
+              <img
+                src="Portfolio%204.png"
+                alt="Jewels"
+                class="project-image"
+                loading="lazy"
+                decoding="async"
+              >
               <div class="project-links">
                 <a
                   href="https://boda61.github.io/jewels-jewellery/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   class="project-link"
                   >Live Demo ↗</a
                 >
@@ -526,20 +574,20 @@
           </div>
 
           <!-- Project 5 -->
-          <div
-            class="project-card glass-card fade-up"
-            style="transition-delay: 0.1s"
-          >
+          <div class="project-card glass-card fade-up delay-1">
             <div class="project-img-wrapper">
               <img
-                src="Portfolio 5.png"
+                src="Portfolio%205.png"
                 alt="Medfit Shop"
                 class="project-image"
-              />
+                loading="lazy"
+                decoding="async"
+              >
               <div class="project-links">
                 <a
                   href="https://boda61.github.io/Medfit-Shop/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   class="project-link"
                   >Live Demo ↗</a
                 >
@@ -561,16 +609,20 @@
           </div>
 
           <!-- Project 6 -->
-          <div
-            class="project-card glass-card fade-up"
-            style="transition-delay: 0.2s"
-          >
+          <div class="project-card glass-card fade-up delay-2">
             <div class="project-img-wrapper">
-              <img src="Portfolio 6.png" alt="Avatar" class="project-image" />
+              <img
+                src="Portfolio%206.png"
+                alt="Avatar"
+                class="project-image"
+                loading="lazy"
+                decoding="async"
+              >
               <div class="project-links">
                 <a
                   href="https://boda61.github.io/avatar/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   class="project-link"
                   >Live Demo ↗</a
                 >
@@ -607,22 +659,16 @@
               <li>HTML5 / CSS3</li>
             </ul>
           </div>
-          <div
-            class="skill-category glass-card fade-up"
-            style="transition-delay: 0.1s"
-          >
-            <h3 class="category-title">Frameworks & Tools</h3>
+          <div class="skill-category glass-card fade-up delay-1">
+            <h3 class="category-title">Frameworks &amp; Tools</h3>
             <ul class="skill-list">
               <li>React / Next.js</li>
               <li>Vue.js</li>
               <li>Node.js</li>
             </ul>
           </div>
-          <div
-            class="skill-category glass-card fade-up"
-            style="transition-delay: 0.2s"
-          >
-            <h3 class="category-title">Design & UI</h3>
+          <div class="skill-category glass-card fade-up delay-2">
+            <h3 class="category-title">Design &amp; UI</h3>
             <ul class="skill-list">
               <li>Figma / UI Design</li>
               <li>Framer Motion</li>
@@ -667,33 +713,39 @@
               class="contact-form"
             >
               <div class="form-group">
+                <label for="name" class="sr-only">Your Name</label>
                 <input
                   type="text"
                   name="name"
                   id="name"
                   required
+                  autocomplete="name"
                   placeholder="Your Name"
-                />
+                >
               </div>
               <div class="form-group">
+                <label for="email" class="sr-only">Your Email</label>
                 <input
                   type="email"
                   name="email"
                   id="email"
                   required
+                  autocomplete="email"
                   placeholder="Your Email"
-                />
+                >
               </div>
               <div class="form-group">
+                <label for="subject" class="sr-only">Subject</label>
                 <input
                   type="text"
                   name="subject"
                   id="subject"
                   required
                   placeholder="Subject"
-                />
+                >
               </div>
               <div class="form-group">
+                <label for="message" class="sr-only">Your Message</label>
                 <textarea
                   name="message"
                   id="message"
@@ -703,11 +755,11 @@
                 ></textarea>
               </div>
               <!-- formsubmit configurations -->
-              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_captcha" value="false">
               <button type="submit" id="submitBtn" class="btn-primary w-100">
                 Send Message
               </button>
-              <div id="formStatus" class="form-status"></div>
+              <div id="formStatus" class="form-status" aria-live="polite"></div>
             </form>
           </div>
         </div>
@@ -724,10 +776,42 @@
               futuristic, inspiring digital experiences.
             </p>
             <div class="social-links">
-              <a href="#" class="social-link" title="GitHub">GH</a>
-              <a href="#" class="social-link" title="LinkedIn">IN</a>
-              <a href="#" class="social-link" title="Facebook">FB</a>
-              <a href="#" class="social-link" title="Instagram">IS</a>
+              <a
+                href="https://github.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                title="GitHub"
+                aria-label="GitHub"
+                >GH</a
+              >
+              <a
+                href="https://www.linkedin.com/in/apdallah-mohamed-785a92384/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                title="LinkedIn"
+                aria-label="LinkedIn"
+                >IN</a
+              >
+              <a
+                href="https://www.facebook.com/abdullah.mohamed.506669?locale=ar_AR"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                title="Facebook"
+                aria-label="Facebook"
+                >FB</a
+              >
+              <a
+                href="https://www.instagram.com/x_boda_xx30/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                title="Instagram"
+                aria-label="Instagram"
+                >IS</a
+              >
             </div>
           </div>
 
@@ -745,10 +829,42 @@
           <div class="footer-links-group">
             <h4 class="footer-heading">Social</h4>
             <ul class="footer-links">
-              <li><a href="#">LinkedIn</a></li>
-              <li><a href="#">Facebook</a></li>
-              <li><a href="#">GitHub</a></li>
-              <li><a href="#">Instagram</a></li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/apdallah-mohamed-785a92384/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="LinkedIn"
+                  >LinkedIn</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.facebook.com/abdullah.mohamed.506669?locale=ar_AR"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Facebook"
+                  >Facebook</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="GitHub"
+                  >GitHub</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.instagram.com/x_boda_xx30/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Instagram"
+                  >Instagram</a
+                >
+              </li>
             </ul>
           </div>
         </div>
@@ -756,7 +872,7 @@
         <div class="footer-bottom">
           <p>&copy; 2026 Apdallah Mohamed. All rights reserved.</p>
           <p class="footer-tagline">
-            Designed & built with passion in the digital realm.
+            Designed &amp; built with passion in the digital realm.
           </p>
         </div>
       </div>

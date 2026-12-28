@@ -382,11 +382,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (hamburger && navStepperWrap) {
         hamburger.addEventListener("click", () => {
-            navStepperWrap.classList.toggle("active");
+            const isOpen = navStepperWrap.classList.toggle("active");
+            hamburger.setAttribute("aria-expanded", String(isOpen));
             setTimeout(updateStepCoordinates, 50);
             setTimeout(updateStepCoordinates, 200);
             const spans = hamburger.querySelectorAll("span");
-            if (navStepperWrap.classList.contains("active")) {
+            if (isOpen) {
                 spans[0].style.transform = "rotate(45deg) translate(5px, 5px)";
                 spans[1].style.opacity = "0";
                 spans[2].style.transform = "rotate(-45deg) translate(5px, -5px)";
@@ -405,6 +406,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 navStepperWrap.classList.remove("active");
             }
             if (hamburger) {
+                hamburger.setAttribute("aria-expanded", "false");
                 const spans = hamburger.querySelectorAll("span");
                 spans[0].style.transform = "none";
                 spans[1].style.opacity = "1";
